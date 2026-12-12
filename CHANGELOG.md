@@ -2,6 +2,11 @@
 
 All notable changes to this template are documented in this file.
 
+## [26.12.11] - 2026-12-11
+
+- Version aligned across all ifdd-de repositories (26.12.11).
+- nginx `nginx/nginx-unprivileged:1.30.9-alpine-slim` (before 1.30.8).
+
 ## [26.11.11] - 2026-11-24
 
 ### Version
