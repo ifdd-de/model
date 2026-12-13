@@ -242,6 +242,36 @@
       "range": "https://type/v1/location/schema"
     },
     {
+      "@id": "https://type/v1/location/inZone",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "In zones",
+        "de": "In Zonen"
+      },
+      "comment": {
+        "en": "Zones this location belongs to. Zones may overlap and are not part of the tree of isPartOf and hasPart.",
+        "de": "Zonen, zu denen dieser Ort gehört. Zonen dürfen sich überlappen und gehören nicht zum Baum aus isPartOf und hasPart."
+      },
+      "definedBy": "https://type/v1/location/",
+      "order": 125,
+      "range": "https://type/v1/location/schema"
+    },
+    {
+      "@id": "https://type/v1/location/zoneHas",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Zone members",
+        "de": "Zonenmitglieder"
+      },
+      "comment": {
+        "en": "Locations that belong to this zone.",
+        "de": "Orte, die zu dieser Zone gehören."
+      },
+      "definedBy": "https://type/v1/location/",
+      "order": 126,
+      "range": "https://type/v1/location/schema"
+    },
+    {
       "@id": "https://type/v1/location/containsProduct",
       "@type": "rdf:Property",
       "label": {

@@ -15,6 +15,5 @@ differences. Once they are wanted, `just accept` makes the output the new
 reference; commit both together.
 
 The references of the template examples are the example files of the
-templates `ifdd-de/schema` (commit `29c4fea`), `ifdd-de/type` (`81afb99`)
-and `ifdd-de/unit` (`cdd4e74`), with their URL placeholders replaced by the
-base URLs.
+templates `ifdd-de/schema`, `ifdd-de/type` and `ifdd-de/unit` of release
+26.12.12, with their URL placeholders replaced by the base URLs.

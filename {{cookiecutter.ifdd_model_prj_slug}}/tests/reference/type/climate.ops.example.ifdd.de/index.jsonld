@@ -41,6 +41,10 @@
     "exactMatch": {
       "@id": "skos:exactMatch",
       "@type": "@id"
+    },
+    "boundsUnit": {
+      "@id": "qudt:hasUnit",
+      "@type": "@id"
     }
   },
   "@graph": [
@@ -74,7 +78,8 @@
         "https://unit/v1/unit/DEG_C"
       ],
       "sh:minInclusive": -50,
-      "sh:maxInclusive": 100
+      "sh:maxInclusive": 100,
+      "boundsUnit": "https://unit/v1/unit/DEG_C"
     },
     {
       "@id": "https://type/v1/climate.ops.example.ifdd.de/relativeHumidity",
@@ -94,7 +99,8 @@
         "https://unit/v1/unit/PERCENT_RH"
       ],
       "sh:minInclusive": 0,
-      "sh:maxInclusive": 100
+      "sh:maxInclusive": 100,
+      "boundsUnit": "https://unit/v1/unit/PERCENT_RH"
     }
   ]
 }

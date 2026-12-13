@@ -19,11 +19,27 @@ Vocabulary                     LinkML source
 ``qudt:Unit`` /                permissible values of an enum with
 ``qudt:QuantityKind`` nodes    ``enum_uri``: ``meaning``, ``title``,
                                ``description``, ``unit.symbol``,
-                               ``unit.has_quantity_kind``, ``exact_mappings``
+                               ``unit.has_quantity_kind``
+``skos:exactMatch``,           ``exact_mappings`` and ``close_mappings`` of
+``skos:closeMatch``            the class, its attributes and the
+                               permissible values
 German texts                   annotations ``title_de``, ``description_de``
 ``qudt:hasQuantityKind``,      annotations ``quantity_kind`` and
 ``qudt:applicableUnit``        ``applicable_units`` (IRIs, space-separated)
+``qudt:conversionMultiplier``, annotations ``conversion_multiplier`` and
+``qudt:conversionOffset``      ``conversion_offset`` of a unit (decimal
+                               numbers as text, written as ``xsd:decimal``;
+                               SI value = value * multiplier + offset)
+``qudt:hasUnit`` (term         unit of ``sh:minInclusive``/``sh:maxInclusive``:
+``boundsUnit``)                annotation ``bounds_unit``, else the only one of
+                               ``applicable_units`` (see below)
 =============================  =============================================
+
+Bounds of a property with units hold in one unit, written as
+``qudt:hasUnit`` of the property. With one applicable unit it is that unit.
+With several, the annotation ``bounds_unit`` must name one of them; without
+it the source is refused, as is ``bounds_unit`` without bounds or outside
+``applicable_units``. Bounds of a property without units have no unit.
 
 For quantity kinds, ``qudt:applicableUnit`` is derived from the units whose
 ``unit.has_quantity_kind`` points to them (pass the unit sources with
@@ -36,6 +52,7 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ifdd_model.schema import IfddSchema
@@ -58,7 +75,13 @@ VOCAB_CONTEXT = {
     "applicableUnit": {"@id": "qudt:applicableUnit", "@type": "@id", "@container": "@set"},
     "symbol": "qudt:symbol",
     "exactMatch": {"@id": "skos:exactMatch", "@type": "@id"},
+    "closeMatch": {"@id": "skos:closeMatch", "@type": "@id"},
+    "conversionMultiplier": {"@id": "qudt:conversionMultiplier", "@type": "xsd:decimal"},
+    "conversionOffset": {"@id": "qudt:conversionOffset", "@type": "xsd:decimal"},
+    "boundsUnit": {"@id": "qudt:hasUnit", "@type": "@id"},
 }
+MAPPINGS = (("exactMatch", "exact_mappings"), ("closeMatch", "close_mappings"))
+CONVERSIONS = (("conversionMultiplier", "conversion_multiplier"), ("conversionOffset", "conversion_offset"))
 VOCAB_PREFIXES = {k: v for k, v in VOCAB_CONTEXT.items() if isinstance(v, str) and v.endswith(("/", "#"))}
 NO_RANGE = {"string", "uriorcurie"}
 
@@ -96,6 +119,33 @@ def value(v):
     return v
 
 
+def mappings(schema: IfddSchema, element) -> dict:
+    """``skos:exactMatch`` and ``skos:closeMatch`` from the LinkML mappings (one IRI or a list)."""
+    out = {}
+    for term, attr in MAPPINGS:
+        iris = [schema.expand(m) for m in getattr(element, attr, None) or []]
+        if iris:
+            out[term] = iris[0] if len(iris) == 1 else iris
+    return out
+
+
+def conversions(schema: IfddSchema, element) -> dict:
+    """``qudt:conversionMultiplier``/``qudt:conversionOffset`` from annotations, as decimal text."""
+    out = {}
+    for term, name in CONVERSIONS:
+        raw = schema.annotation(element, name)
+        if raw is None:
+            continue
+        text = str(raw).strip()
+        try:
+            Decimal(text)
+        except InvalidOperation:
+            label = getattr(element, "text", None) or getattr(element, "name", "?")
+            raise ValueError(f"{schema.path}: annotation {name} of {label} is not a decimal number: {raw!r}") from None
+        out[term] = text
+    return out
+
+
 def range_iri(schema: IfddSchema, slot) -> str | None:
     rng = slot.range
     if rng in NO_RANGE or rng is None:
@@ -106,6 +156,25 @@ def range_iri(schema: IfddSchema, slot) -> str | None:
     if rng in view.all_types():
         return compact(schema.expand(view.get_type(rng).uri))
     raise ValueError(f"{schema.path}: range {rng} of {slot.name} is neither class nor type")
+
+
+def bounds_unit(schema: IfddSchema, slot, units: list[str]) -> str | None:
+    """Unit of the bounds of ``slot`` (``qudt:hasUnit``), or None without bounds or units."""
+    bounded = slot.minimum_value is not None or slot.maximum_value is not None
+    named = schema.annotation(slot, "bounds_unit")
+    where = f"{schema.path}: {slot.name}"
+    if named:
+        named = schema.expand(named)
+        if not bounded:
+            raise ValueError(f"{where}: annotation bounds_unit without minimum_value or maximum_value")
+        if named not in units:
+            raise ValueError(f"{where}: bounds_unit {named} is not one of applicable_units")
+        return named
+    if not bounded or not units:
+        return None
+    if len(units) > 1:
+        raise ValueError(f"{where}: bounds with several applicable_units need the annotation bounds_unit")
+    return units[0]
 
 
 def property_nodes(schema: IfddSchema) -> list[dict]:
@@ -121,13 +190,17 @@ def property_nodes(schema: IfddSchema) -> list[dict]:
         qk = schema.annotation(slot, "quantity_kind")
         if qk:
             node["quantityKind"] = schema.expand(qk)
-        units = schema.annotation(slot, "applicable_units")
+        units = [schema.expand(u) for u in (schema.annotation(slot, "applicable_units") or "").split()]
         if units:
-            node["applicableUnit"] = [schema.expand(u) for u in units.split()]
+            node["applicableUnit"] = units
         if slot.minimum_value is not None:
             node["sh:minInclusive"] = value(slot.minimum_value)
         if slot.maximum_value is not None:
             node["sh:maxInclusive"] = value(slot.maximum_value)
+        unit = bounds_unit(schema, slot, units)
+        if unit:
+            node["boundsUnit"] = unit
+        node.update(mappings(schema, slot))
         nodes.append(node)
     return nodes
 
@@ -159,9 +232,8 @@ def enum_nodes(schema: IfddSchema, unit_schemas: list[IfddSchema]) -> list[dict]
                 node["quantityKind"] = schema.expand(pv.unit.has_quantity_kind)
             if iri in by_kind:
                 node["applicableUnit"] = by_kind[iri]
-            matches = [schema.expand(m) for m in pv.exact_mappings or []]
-            if matches:
-                node["exactMatch"] = matches[0] if len(matches) == 1 else matches
+            node.update(conversions(schema, pv))
+            node.update(mappings(schema, pv))
             node["definedBy"] = schema.namespace
             nodes.append(node)
     return nodes
@@ -173,7 +245,8 @@ def build(schema: IfddSchema, unit_schemas: list[IfddSchema] | None = None) -> d
     main = schema.main_class
     if main is not None:
         graph.append({"@id": schema.expand(main.class_uri), "@type": "rdfs:Class",
-                      **texts(schema, main, with_comment=False), "definedBy": schema.namespace})
+                      **texts(schema, main, with_comment=False), **mappings(schema, main),
+                      "definedBy": schema.namespace})
     if schema.view.all_enums(imports=False):
         graph.extend(enum_nodes(schema, unit_schemas or []))
     else:

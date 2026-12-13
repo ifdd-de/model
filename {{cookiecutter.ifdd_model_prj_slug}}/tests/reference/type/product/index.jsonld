@@ -52,8 +52,8 @@
         "de": "Produkt"
       },
       "comment": {
-        "en": "Values of products: devices, systems, software.",
-        "de": "Werte von Produkten: Geräte, Anlagen, Software."
+        "en": "Values of products: the physical things (devices, systems, software) with their rating values.",
+        "de": "Werte von Produkten: die physischen Dinge (Geräte, Anlagen, Software) mit ihren Bemessungswerten."
       }
     },
     {
@@ -134,6 +134,20 @@
       },
       "definedBy": "https://type/v1/product/",
       "order": 50
+    },
+    {
+      "@id": "https://type/v1/product/model_name",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Model",
+        "de": "Modell"
+      },
+      "comment": {
+        "en": "Type or model designation given by the manufacturer.",
+        "de": "Typ- bzw. Modellbezeichnung des Herstellers."
+      },
+      "definedBy": "https://type/v1/product/",
+      "order": 55
     },
     {
       "@id": "https://type/v1/product/c_created",

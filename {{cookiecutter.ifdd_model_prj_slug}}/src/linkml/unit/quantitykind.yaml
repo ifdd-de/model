@@ -58,3 +58,75 @@ enums:
           description_de: Wasserdampf in der Luft im Verhältnis zum Höchstwert bei dieser Temperatur.
         exact_mappings:
         - qk:RelativeHumidity
+      ActivePower:
+        meaning: quantitykind:ActivePower
+        title: Active power
+        description: Mean value of the instantaneous power in an AC circuit.
+        annotations:
+          title_de: Wirkleistung
+          description_de: Mittelwert der Augenblicksleistung in einem Wechselstromkreis.
+        exact_mappings:
+        - qk:ActivePower
+      ApparentPower:
+        meaning: quantitykind:ApparentPower
+        title: Apparent power
+        description: Product of the RMS values of voltage and current.
+        annotations:
+          title_de: Scheinleistung
+          description_de: Produkt der Effektivwerte von Spannung und Strom.
+        exact_mappings:
+        - qk:ApparentPower
+      Energy:
+        meaning: quantitykind:Energy
+        title: Energy
+        description: Capacity of a system to do work.
+        annotations:
+          title_de: Energie
+          description_de: 'Fähigkeit eines Systems, Arbeit zu verrichten.'
+        exact_mappings:
+        - qk:Energy
+      Frequency:
+        meaning: quantitykind:Frequency
+        title: Frequency
+        description: Number of cycles per time.
+        annotations:
+          title_de: Frequenz
+          description_de: Anzahl der Schwingungen pro Zeit.
+        exact_mappings:
+        - qk:Frequency
+      DimensionlessRatio:
+        meaning: quantitykind:DimensionlessRatio
+        title: Dimensionless ratio
+        description: Ratio of two quantities of the same kind.
+        annotations:
+          title_de: Dimensionsloses Verhältnis
+          description_de: Verhältnis zweier gleichartiger Größen.
+        exact_mappings:
+        - qk:DimensionlessRatio
+      Length:
+        meaning: quantitykind:Length
+        title: Length
+        description: Extent in one dimension.
+        annotations:
+          title_de: Länge
+          description_de: Ausdehnung in einer Dimension.
+        exact_mappings:
+        - qk:Length
+      Area:
+        meaning: quantitykind:Area
+        title: Area
+        description: Extent of a surface.
+        annotations:
+          title_de: Fläche
+          description_de: Ausdehnung einer Oberfläche.
+        exact_mappings:
+        - qk:Area
+      Volume:
+        meaning: quantitykind:Volume
+        title: Volume
+        description: Extent of a body in three dimensions.
+        annotations:
+          title_de: Volumen
+          description_de: Ausdehnung eines Körpers in drei Dimensionen.
+        exact_mappings:
+        - qk:Volume
