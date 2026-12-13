@@ -30,6 +30,8 @@ enums:
         annotations:
           title_de: Volt
           description_de: SI-Einheit der elektrischen Spannung.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
         unit:
           symbol: V
           has_quantity_kind: quantitykind:Voltage
@@ -42,6 +44,8 @@ enums:
         annotations:
           title_de: Kilovolt
           description_de: 1000 Volt.
+          conversion_multiplier: '1000.0'
+          conversion_offset: '0'
         unit:
           symbol: kV
           has_quantity_kind: quantitykind:Voltage
@@ -54,6 +58,8 @@ enums:
         annotations:
           title_de: Ampere
           description_de: SI-Basiseinheit der elektrischen Stromstärke.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
         unit:
           symbol: A
           has_quantity_kind: quantitykind:ElectricCurrent
@@ -66,6 +72,8 @@ enums:
         annotations:
           title_de: Kiloampere
           description_de: 1000 Ampere.
+          conversion_multiplier: '1000.0'
+          conversion_offset: '0'
         unit:
           symbol: kA
           has_quantity_kind: quantitykind:ElectricCurrent
@@ -78,6 +86,8 @@ enums:
         annotations:
           title_de: Grad Celsius
           description_de: Celsius-Temperatur.
+          conversion_multiplier: '1.0'
+          conversion_offset: '273.15'
         unit:
           symbol: °C
           has_quantity_kind: quantitykind:Temperature
@@ -90,8 +100,164 @@ enums:
         annotations:
           title_de: Prozent relative Feuchte
           description_de: Relative Feuchte in Prozent.
+          conversion_multiplier: '0.01'
+          conversion_offset: '0'
         unit:
           symbol: '%RH'
           has_quantity_kind: quantitykind:RelativeHumidity
         exact_mappings:
         - qudtunit:PERCENT_RH
+      W:
+        meaning: unit:W
+        title: Watt
+        description: SI unit of power.
+        annotations:
+          title_de: Watt
+          description_de: SI-Einheit der Leistung.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: W
+          has_quantity_kind: quantitykind:ActivePower
+        exact_mappings:
+        - qudtunit:W
+      KiloW:
+        meaning: unit:KiloW
+        title: Kilowatt
+        description: 1000 watt.
+        annotations:
+          title_de: Kilowatt
+          description_de: 1000 Watt.
+          conversion_multiplier: '1000.0'
+          conversion_offset: '0'
+        unit:
+          symbol: kW
+          has_quantity_kind: quantitykind:ActivePower
+        exact_mappings:
+        - qudtunit:KiloW
+      W-HR:
+        meaning: unit:W-HR
+        title: Watt hour
+        description: Energy of one watt during one hour.
+        annotations:
+          title_de: Wattstunde
+          description_de: Energie von einem Watt während einer Stunde.
+          conversion_multiplier: '3600.0'
+          conversion_offset: '0'
+        unit:
+          symbol: W·h
+          has_quantity_kind: quantitykind:Energy
+        exact_mappings:
+        - qudtunit:W-HR
+      KiloW-HR:
+        meaning: unit:KiloW-HR
+        title: Kilowatt hour
+        description: 1000 watt hours.
+        annotations:
+          title_de: Kilowattstunde
+          description_de: 1000 Wattstunden.
+          conversion_multiplier: '3600000.0'
+          conversion_offset: '0'
+        unit:
+          symbol: kW·h
+          has_quantity_kind: quantitykind:Energy
+        exact_mappings:
+        - qudtunit:KiloW-HR
+      V-A:
+        meaning: unit:V-A
+        title: Volt ampere
+        description: Unit of apparent power.
+        annotations:
+          title_de: Voltampere
+          description_de: Einheit der Scheinleistung.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: V·A
+          has_quantity_kind: quantitykind:ApparentPower
+        exact_mappings:
+        - qudtunit:V-A
+      KiloV-A:
+        meaning: unit:KiloV-A
+        title: Kilovolt ampere
+        description: 1000 volt ampere.
+        annotations:
+          title_de: Kilovoltampere
+          description_de: 1000 Voltampere.
+          conversion_multiplier: '1000.0'
+          conversion_offset: '0'
+        unit:
+          symbol: kV·A
+          has_quantity_kind: quantitykind:ApparentPower
+        exact_mappings:
+        - qudtunit:KiloV-A
+      HZ:
+        meaning: unit:HZ
+        title: Hertz
+        description: SI unit of frequency.
+        annotations:
+          title_de: Hertz
+          description_de: SI-Einheit der Frequenz.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: Hz
+          has_quantity_kind: quantitykind:Frequency
+        exact_mappings:
+        - qudtunit:HZ
+      PERCENT:
+        meaning: unit:PERCENT
+        title: Percent
+        description: One hundredth.
+        annotations:
+          title_de: Prozent
+          description_de: Ein Hundertstel.
+          conversion_multiplier: '0.01'
+          conversion_offset: '0'
+        unit:
+          symbol: '%'
+          has_quantity_kind: quantitykind:DimensionlessRatio
+        exact_mappings:
+        - qudtunit:PERCENT
+      M:
+        meaning: unit:M
+        title: Metre
+        description: SI base unit of length.
+        annotations:
+          title_de: Meter
+          description_de: SI-Basiseinheit der Länge.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: m
+          has_quantity_kind: quantitykind:Length
+        exact_mappings:
+        - qudtunit:M
+      M2:
+        meaning: unit:M2
+        title: Square metre
+        description: SI unit of area.
+        annotations:
+          title_de: Quadratmeter
+          description_de: SI-Einheit der Fläche.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: m²
+          has_quantity_kind: quantitykind:Area
+        exact_mappings:
+        - qudtunit:M2
+      M3:
+        meaning: unit:M3
+        title: Cubic metre
+        description: SI unit of volume.
+        annotations:
+          title_de: Kubikmeter
+          description_de: SI-Einheit des Volumens.
+          conversion_multiplier: '1.0'
+          conversion_offset: '0'
+        unit:
+          symbol: m³
+          has_quantity_kind: quantitykind:Volume
+        exact_mappings:
+        - qudtunit:M3

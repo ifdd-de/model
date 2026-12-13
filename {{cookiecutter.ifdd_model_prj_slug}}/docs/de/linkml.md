@@ -59,9 +59,30 @@ Das Vokabular schreibt `ifdd_model.vocab`:
 | `qudt:hasQuantityKind` | Annotation `quantity_kind` |
 | `qudt:applicableUnit` | Annotation `applicable_units` (IRIs, durch Leerzeichen getrennt) |
 | `sh:minInclusive`, `sh:maxInclusive` | `minimum_value`, `maximum_value` |
+| `qudt:hasUnit` (Term `boundsUnit`) | Einheit der Grenzen: Annotation `bounds_unit`, sonst die einzige zulässige Einheit |
 | `qudt:symbol` (Einheiten) | `unit.symbol` |
 | `qudt:hasQuantityKind` (Einheiten) | `unit.has_quantity_kind` |
-| `skos:exactMatch` (Einheiten) | `exact_mappings` |
+| `skos:exactMatch` | `exact_mappings` (Klasse, Attribute, Einheiten, Größenarten) |
+| `skos:closeMatch` | `close_mappings` (Klasse, Attribute, Einheiten, Größenarten) |
+| `qudt:conversionMultiplier` (Einheiten) | Annotation `conversion_multiplier` (Dezimalzahl als Text) |
+| `qudt:conversionOffset` (Einheiten) | Annotation `conversion_offset` (Dezimalzahl als Text) |
 
 Bei Größenarten wird `qudt:applicableUnit` aus den Einheiten abgeleitet, die
 auf sie verweisen.
+
+Jede Einheit braucht beide Annotationen zur Umrechnung; `tests/test_units.py`
+prüft das. Ein Wert in der SI-Einheit ist der Wert mal dem Faktor plus der
+Verschiebung (Grad Celsius: Faktor 1, Verschiebung 273,15 zu Kelvin). Die
+Zahlen werden als Text mit dem Datentyp `xsd:decimal` geschrieben, damit
+`0.01` genau bleibt.
+
+Grenzen gelten in einer Einheit, geschrieben als `qudt:hasUnit` der
+Eigenschaft. Bei einer zulässigen Einheit gelten sie in dieser. Bei mehreren
+nennt die Annotation `bounds_unit` eine davon (eine IRI aus
+`applicable_units`); der Generator lehnt Grenzen mit mehreren Einheiten ohne
+`bounds_unit` ab, ebenso `bounds_unit` ohne Grenzen. Eine Zeitreihen-API
+rechnet einen Wert in diese Einheit um, bevor sie ihn mit den Grenzen
+vergleicht.
+
+`exact_mappings` nur für einen Begriff verwenden, der genau dasselbe meint,
+`close_mappings` für einen sehr ähnlichen, aber nicht gleichen.

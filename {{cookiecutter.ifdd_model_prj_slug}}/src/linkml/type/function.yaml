@@ -4,12 +4,12 @@
 id: https://type/v1/function/
 name: function
 title: Function
-description: Values of functions a product provides.
-version: 0.10.0
+description: 'Values of functions: what an object does, described independently of the products that provide it, with its required values.'
+version: 0.10.1
 in_language: en
 annotations:
   title_de: Funktion
-  description_de: Werte von Funktionen, die Produkte bereitstellen.
+  description_de: 'Werte von Funktionen: was ein Objekt leistet, unabhängig von den Produkten beschrieben, die es erbringen, mit den geforderten Werten.'
 prefixes:
   linkml: https://w3id.org/linkml/
   function: https://type/v1/function/
@@ -71,13 +71,13 @@ classes:
       consumer:
         slot_uri: function:consumer
         title: Consumers
-        description: Who consumes this function.
+        description: What takes the result of this function, e.g. the grid that a transformer feeds.
         rank: 120
         range: uriorcurie
         multivalued: true
         annotations:
           title_de: Abnehmer
-          description_de: Wer diese Funktion abnimmt.
+          description_de: Was das Ergebnis dieser Funktion abnimmt, z. B. das Netz, das ein Transformator speist.
       isPartOf:
         slot_uri: function:isPartOf
         title: Part of
@@ -120,13 +120,13 @@ classes:
       usedBy:
         slot_uri: function:usedBy
         title: Used by
-        description: Objects that use this one.
+        description: Products or functions that need this function.
         rank: 170
         range: uriorcurie
         multivalued: true
         annotations:
           title_de: Genutzt von
-          description_de: Objekte, die dieses nutzen.
+          description_de: Produkte oder Funktionen, die diese Funktion brauchen.
       responsibleOrganisation:
         slot_uri: function:responsibleOrganisation
         title: Responsible organisation

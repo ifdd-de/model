@@ -2,6 +2,41 @@
 
 All notable changes to this template are documented in this file.
 
+## [26.12.12] - 2026-12-13
+
+- Version aligned across all ifdd-de repositories (26.12.12).
+- Units W, kW, W·h, kW·h, V·A, kV·A, Hz, %, m, m², m³ and the quantity kinds
+  active power, apparent power, energy, frequency, dimensionless ratio,
+  length, area, volume, each with its QUDT match.
+- Every unit carries its conversion to the SI unit: annotations
+  `conversion_multiplier` and `conversion_offset`, written as
+  `qudt:conversionMultiplier`/`qudt:conversionOffset` with `xsd:decimal`
+  (degree Celsius: offset 273.15). The values are those of QUDT 3.5.4.
+- The vocabulary carries `exact_mappings` and `close_mappings` of the class,
+  its attributes and of units and quantity kinds as `skos:exactMatch` and
+  `skos:closeMatch` (before only `exact_mappings` of units).
+- `product`: new term `model_name` (type or model designation); descriptions
+  say that products carry rated values. `function`: descriptions say that
+  functions carry required values; `consumer` and `usedBy` are told apart.
+- `location`: new terms `inZone` and `zoneHas` for zones that may overlap,
+  apart from the tree of `isPartOf`/`hasPart`.
+- Instances with own units must add both conversion annotations;
+  `tests/test_units.py` of the instance checks every unit.
+- Tests: units against an extract of QUDT 3.5.4 (`tests/qudt/`), generator
+  of mappings and conversions, new terms; the references follow the
+  examples of schema, type and unit of this release.
+- The documentation test pins myst-parser 5.2.0 like the instance, so one
+  environment holds both requirement files.
+- Bounds of a property name their unit: `qudt:hasUnit` (vocabulary term
+  `boundsUnit`), from the new annotation `bounds_unit` or, with one applicable
+  unit, from that unit. The generator refuses bounds with several applicable
+  units but without `bounds_unit`, `bounds_unit` without bounds and
+  `bounds_unit` outside `applicable_units`. The climate example names its
+  units this way.
+- Instances updated from an older release keep their references (skip list):
+  `just build` reports the new `qudt:hasUnit` of bounded properties as a
+  difference until `just accept` takes the new output.
+
 ## [26.12.11] - 2026-12-11
 
 - Version aligned across all ifdd-de repositories (26.12.11).

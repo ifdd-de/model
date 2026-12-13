@@ -52,8 +52,8 @@
         "de": "Funktion"
       },
       "comment": {
-        "en": "Values of functions a product provides.",
-        "de": "Werte von Funktionen, die Produkte bereitstellen."
+        "en": "Values of functions: what an object does, described independently of the products that provide it, with its required values.",
+        "de": "Werte von Funktionen: was ein Objekt leistet, unabhängig von den Produkten beschrieben, die es erbringen, mit den geforderten Werten."
       }
     },
     {
@@ -233,8 +233,8 @@
         "de": "Abnehmer"
       },
       "comment": {
-        "en": "Who consumes this function.",
-        "de": "Wer diese Funktion abnimmt."
+        "en": "What takes the result of this function, e.g. the grid that a transformer feeds.",
+        "de": "Was das Ergebnis dieser Funktion abnimmt, z. B. das Netz, das ein Transformator speist."
       },
       "definedBy": "https://type/v1/function/",
       "order": 120
@@ -307,8 +307,8 @@
         "de": "Genutzt von"
       },
       "comment": {
-        "en": "Objects that use this one.",
-        "de": "Objekte, die dieses nutzen."
+        "en": "Products or functions that need this function.",
+        "de": "Produkte oder Funktionen, die diese Funktion brauchen."
       },
       "definedBy": "https://type/v1/function/",
       "order": 170

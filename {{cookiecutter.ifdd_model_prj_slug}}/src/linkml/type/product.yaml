@@ -4,12 +4,12 @@
 id: https://type/v1/product/
 name: product
 title: Product
-description: 'Values of products: devices, systems, software.'
-version: 0.10.0
+description: 'Values of products: the physical things (devices, systems, software) with their rating values.'
+version: 0.11.0
 in_language: en
 annotations:
   title_de: Produkt
-  description_de: 'Werte von Produkten: Geräte, Anlagen, Software.'
+  description_de: 'Werte von Produkten: die physischen Dinge (Geräte, Anlagen, Software) mit ihren Bemessungswerten.'
 prefixes:
   linkml: https://w3id.org/linkml/
   product: https://type/v1/product/
@@ -68,6 +68,14 @@ classes:
         annotations:
           title_de: Hersteller
           description_de: Unternehmen, das das Produkt hergestellt hat.
+      model_name:
+        slot_uri: product:model_name
+        title: Model
+        description: Type or model designation given by the manufacturer.
+        rank: 55
+        annotations:
+          title_de: Modell
+          description_de: Typ- bzw. Modellbezeichnung des Herstellers.
       objType:
         slot_uri: product:objType
         title: Type

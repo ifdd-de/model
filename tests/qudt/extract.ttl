@@ -1,0 +1,107 @@
+# Extract of QUDT v3.5.4 (https://github.com/qudt/qudt-public-repo, commit 91870e1e281e5ce048e019eb5871832f2ee69f1d),
+# files VOCAB_QUDT-UNITS-ALL.ttl and VOCAB_QUDT-QUANTITY-KINDS-ALL.ttl.
+# QUDT is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+# Written by tests/qudt/make_extract.py; do not edit by hand.
+
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+quantitykind:ActivePower a qudt:QuantityKind ;
+    qudt:symbol "P" .
+
+quantitykind:ApparentPower a qudt:QuantityKind .
+
+quantitykind:Area a qudt:QuantityKind .
+
+quantitykind:DimensionlessRatio a qudt:QuantityKind .
+
+quantitykind:ElectricCurrent a qudt:QuantityKind ;
+    qudt:symbol "I" .
+
+quantitykind:Energy a qudt:QuantityKind ;
+    qudt:symbol "E" .
+
+quantitykind:Frequency a qudt:QuantityKind .
+
+quantitykind:Length a qudt:QuantityKind ;
+    qudt:symbol "l" .
+
+quantitykind:RelativeHumidity a qudt:QuantityKind .
+
+quantitykind:Temperature a qudt:QuantityKind .
+
+quantitykind:Voltage a qudt:QuantityKind ;
+    qudt:symbol "U" .
+
+quantitykind:Volume a qudt:QuantityKind .
+
+unit:A a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "A" .
+
+unit:DEG_C a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:conversionOffset 273.15 ;
+    qudt:symbol "°C" .
+
+unit:HZ a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "Hz" .
+
+unit:KiloA a qudt:Unit ;
+    qudt:conversionMultiplier 1000.0 ;
+    qudt:symbol "kA" .
+
+unit:KiloV a qudt:Unit ;
+    qudt:conversionMultiplier 1000.0 ;
+    qudt:symbol "kV" .
+
+unit:KiloV-A a qudt:Unit ;
+    qudt:conversionMultiplier 1000.0 ;
+    qudt:symbol "kV·A" .
+
+unit:KiloW a qudt:Unit ;
+    qudt:conversionMultiplier 1000.0 ;
+    qudt:symbol "kW" .
+
+unit:KiloW-HR a qudt:Unit ;
+    qudt:conversionMultiplier 3600000.0 ;
+    qudt:symbol "kW·h" .
+
+unit:M a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "m" .
+
+unit:M2 a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "m²" .
+
+unit:M3 a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "m³" .
+
+unit:PERCENT a qudt:Unit ;
+    qudt:conversionMultiplier 0.01 ;
+    qudt:symbol "%" .
+
+unit:PERCENT_RH a qudt:Unit ;
+    qudt:conversionMultiplier 0.01 ;
+    qudt:symbol "%RH" .
+
+unit:V a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "V" .
+
+unit:V-A a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "V·A" .
+
+unit:W a qudt:Unit ;
+    qudt:conversionMultiplier 1.0 ;
+    qudt:symbol "W" .
+
+unit:W-HR a qudt:Unit ;
+    qudt:conversionMultiplier 3600.0 ;
+    qudt:symbol "W·h" .
