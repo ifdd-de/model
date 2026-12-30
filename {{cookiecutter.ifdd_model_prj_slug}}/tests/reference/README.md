@@ -16,4 +16,4 @@ reference; commit both together.
 
 The references of the template examples are the example files of the
 templates `ifdd-de/schema`, `ifdd-de/type` and `ifdd-de/unit` of release
-26.12.12, with their URL placeholders replaced by the base URLs.
+26.12.13, with their URL placeholders replaced by the base URLs.
