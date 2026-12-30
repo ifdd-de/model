@@ -68,7 +68,7 @@
 |---|---|---|---|---|
 {%- set names = schemaview.class_slots(main.name) if main else schemaview.all_slots(imports=False) | list -%}
 {%- set ns = namespace(rows=[]) -%}
-{%- for sn in names %}{% set ns.rows = ns.rows + [schemaview.induced_slot(sn, main.name) if main else schemaview.induced_slot(sn)] %}{% endfor %}
+{%- for sn in names if main or not schemaview.get_slot(sn).is_grouping_slot %}{% set ns.rows = ns.rows + [schemaview.induced_slot(sn, main.name) if main else schemaview.induced_slot(sn)] %}{% endfor %}
 {%- for s in ns.rows | sort(attribute="rank") %}
 {%- set notes = [T.order ~ " " ~ s.rank] -%}
 {%- if s.multivalued %}{% set notes = notes + [T.list] %}{% endif -%}

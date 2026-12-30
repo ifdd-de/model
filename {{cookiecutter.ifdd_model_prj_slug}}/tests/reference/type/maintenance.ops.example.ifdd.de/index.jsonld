@@ -28,6 +28,10 @@
       "@id": "sh:order",
       "@type": "xsd:integer"
     },
+    "group": {
+      "@id": "sh:group",
+      "@type": "@id"
+    },
     "quantityKind": {
       "@id": "qudt:hasQuantityKind",
       "@type": "@id"
@@ -40,6 +44,22 @@
     "symbol": "qudt:symbol",
     "exactMatch": {
       "@id": "skos:exactMatch",
+      "@type": "@id"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id"
+    },
+    "conversionMultiplier": {
+      "@id": "qudt:conversionMultiplier",
+      "@type": "xsd:decimal"
+    },
+    "conversionOffset": {
+      "@id": "qudt:conversionOffset",
+      "@type": "xsd:decimal"
+    },
+    "boundsUnit": {
+      "@id": "qudt:hasUnit",
       "@type": "@id"
     }
   },
@@ -64,6 +84,20 @@
         "de": "Wartung"
       },
       "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "@type": "sh:PropertyGroup",
+      "label": {
+        "en": "Origin and history",
+        "de": "Herkunft und Verlauf"
+      },
+      "comment": {
+        "en": "Where the values come from and when they were stored or changed.",
+        "de": "Woher die Werte stammen und wann sie gespeichert oder geändert wurden."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 900
     },
     {
       "@id": "https://type/v1/maintenance.ops.example.ifdd.de/objType",
@@ -119,7 +153,8 @@
         "de": "Quellsystem, aus dem die Werte dieses Contexts stammen."
       },
       "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 40
+      "order": 40,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance"
     },
     {
       "@id": "https://type/v1/maintenance.ops.example.ifdd.de/publisher",
@@ -134,96 +169,6 @@
       },
       "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
       "order": 50
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_created",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "Created (source)",
-        "de": "Angelegt (Quelle)"
-      },
-      "comment": {
-        "en": "When the source created the object.",
-        "de": "Wann die Quelle das Objekt angelegt hat."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 906,
-      "range": "xsd:dateTime"
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_modified",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "Modified (source)",
-        "de": "Geändert (Quelle)"
-      },
-      "comment": {
-        "en": "When the source last changed the object.",
-        "de": "Wann die Quelle das Objekt zuletzt geändert hat."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 907,
-      "range": "xsd:dateTime"
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_cacheCreated",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "First stored",
-        "de": "Erstmals gespeichert"
-      },
-      "comment": {
-        "en": "When the backend first stored the object (set by the backend).",
-        "de": "Wann das Backend das Objekt erstmals gespeichert hat (vom Backend gesetzt)."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 908,
-      "range": "xsd:dateTime"
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_cacheUpdated",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "Last confirmed",
-        "de": "Zuletzt bestätigt"
-      },
-      "comment": {
-        "en": "When the backend last stored or confirmed this version (set by the backend).",
-        "de": "Wann das Backend diese Version zuletzt gespeichert oder bestätigt hat (vom Backend gesetzt)."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 909,
-      "range": "xsd:dateTime"
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_validNotBefore",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "Valid from",
-        "de": "Gültig ab"
-      },
-      "comment": {
-        "en": "Start of the valid time of this version.",
-        "de": "Beginn der Gültigkeit dieser Version."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 910,
-      "range": "xsd:dateTime"
-    },
-    {
-      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_validNotAfter",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "Valid until",
-        "de": "Gültig bis"
-      },
-      "comment": {
-        "en": "End of the valid time of this version (exclusive).",
-        "de": "Ende der Gültigkeit dieser Version (ausschließlich)."
-      },
-      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
-      "order": 911,
-      "range": "xsd:dateTime"
     },
     {
       "@id": "https://type/v1/maintenance.ops.example.ifdd.de/maintenanceInterval",
@@ -283,6 +228,102 @@
       },
       "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
       "order": 150
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_created",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Created (source)",
+        "de": "Angelegt (Quelle)"
+      },
+      "comment": {
+        "en": "When the source created the object.",
+        "de": "Wann die Quelle das Objekt angelegt hat."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 906,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_modified",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Modified (source)",
+        "de": "Geändert (Quelle)"
+      },
+      "comment": {
+        "en": "When the source last changed the object.",
+        "de": "Wann die Quelle das Objekt zuletzt geändert hat."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 907,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_cacheCreated",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "First stored",
+        "de": "Erstmals gespeichert"
+      },
+      "comment": {
+        "en": "When the backend first stored the object (set by the backend).",
+        "de": "Wann das Backend das Objekt erstmals gespeichert hat (vom Backend gesetzt)."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 908,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_cacheUpdated",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Last confirmed",
+        "de": "Zuletzt bestätigt"
+      },
+      "comment": {
+        "en": "When the backend last stored or confirmed this version (set by the backend).",
+        "de": "Wann das Backend diese Version zuletzt gespeichert oder bestätigt hat (vom Backend gesetzt)."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 909,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_validNotBefore",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Valid from",
+        "de": "Gültig ab"
+      },
+      "comment": {
+        "en": "Start of the valid time of this version.",
+        "de": "Beginn der Gültigkeit dieser Version."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 910,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
+    },
+    {
+      "@id": "https://type/v1/maintenance.ops.example.ifdd.de/c_validNotAfter",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "Valid until",
+        "de": "Gültig bis"
+      },
+      "comment": {
+        "en": "End of the valid time of this version (exclusive).",
+        "de": "Ende der Gültigkeit dieser Version (ausschließlich)."
+      },
+      "definedBy": "https://type/v1/maintenance.ops.example.ifdd.de/",
+      "order": 911,
+      "group": "https://type/v1/maintenance.ops.example.ifdd.de/provenance",
+      "range": "xsd:dateTime"
     }
   ]
 }

@@ -28,6 +28,10 @@
       "@id": "sh:order",
       "@type": "xsd:integer"
     },
+    "group": {
+      "@id": "sh:group",
+      "@type": "@id"
+    },
     "quantityKind": {
       "@id": "qudt:hasQuantityKind",
       "@type": "@id"
@@ -41,6 +45,18 @@
     "exactMatch": {
       "@id": "skos:exactMatch",
       "@type": "@id"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id"
+    },
+    "conversionMultiplier": {
+      "@id": "qudt:conversionMultiplier",
+      "@type": "xsd:decimal"
+    },
+    "conversionOffset": {
+      "@id": "qudt:conversionOffset",
+      "@type": "xsd:decimal"
     },
     "boundsUnit": {
       "@id": "qudt:hasUnit",

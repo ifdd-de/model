@@ -55,6 +55,7 @@ Das Vokabular schreibt `ifdd_model.vocab`:
 | `rdfs:label` (en, de) | `title`, Annotation `title_de` |
 | `rdfs:comment` (en, de) | `description`, Annotation `description_de` |
 | `sh:order` | `rank` |
+| `sh:group`, `sh:PropertyGroup` | `slot_group` eines Attributs; der genannte Slot hat `is_grouping_slot: true`, `title`, `rank` |
 | `rdfs:range` | `range` (nicht bei Text und `uriorcurie`) |
 | `qudt:hasQuantityKind` | Annotation `quantity_kind` |
 | `qudt:applicableUnit` | Annotation `applicable_units` (IRIs, durch Leerzeichen getrennt) |
@@ -86,3 +87,27 @@ vergleicht.
 
 `exact_mappings` nur für einen Begriff verwenden, der genau dasselbe meint,
 `close_mappings` für einen sehr ähnlichen, aber nicht gleichen.
+
+## Gruppen
+
+`slot_group` fasst zusammengehörige Terme zusammen. Es nennt einen Slot
+derselben Quelle mit `is_grouping_slot: true`:
+
+```yaml
+slots:
+  provenance:
+    is_grouping_slot: true
+    title: Origin and history
+    rank: 900
+    annotations:
+      title_de: Herkunft und Verlauf
+classes:
+  Product:
+    attributes:
+      origin:
+        slot_group: provenance
+```
+
+Eine Gruppe ändert die Bedeutung der Daten nicht und ist kein Term des
+JSON-LD-Contexts. ifdd-ui zeigt ihre Terme in einem Abschnitt, der zuerst
+zugeklappt ist.
