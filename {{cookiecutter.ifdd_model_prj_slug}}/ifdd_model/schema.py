@@ -62,11 +62,32 @@ class IfddSchema:
         if main is not None:
             slots = [self.view.induced_slot(n, main.name) for n in self.view.class_slots(main.name)]
         else:
-            slots = [self.view.induced_slot(n) for n in self.view.all_slots(imports=False)]
+            slots = [self.view.induced_slot(n) for n, s in self.view.all_slots(imports=False).items()
+                     if not s.is_grouping_slot]
         missing = [s.name for s in slots if s.rank is None]
         if missing:
             raise ValueError(f"{self.path}: terms without rank: {missing}")
         return sorted(slots, key=lambda s: (s.rank, s.name))
+
+    def groups(self) -> list[SlotDefinition]:
+        """Grouping slots (``is_grouping_slot``) that terms name in ``slot_group``, ordered by rank."""
+        slots = self.view.all_slots(imports=False, attributes=False)
+        found = {}
+        for term in self.terms():
+            if not term.slot_group:
+                continue
+            group = slots.get(term.slot_group)
+            if group is None or not group.is_grouping_slot:
+                raise ValueError(f"{self.path}: slot_group {term.slot_group} of {term.name} is no slot "
+                                 "with is_grouping_slot: true")
+            if group.rank is None:
+                raise ValueError(f"{self.path}: group without rank: {group.name}")
+            found[group.name] = group
+        return sorted(found.values(), key=lambda s: (s.rank, s.name))
+
+    def group_iri(self, name: str) -> str:
+        """IRI of a group: its ``slot_uri``, else its name in the own namespace."""
+        return self.expand(self.view.get_slot(name).slot_uri or f"{self.alias}:{name}")
 
     def annotation(self, element, key: str) -> str | None:
         anns = element.annotations

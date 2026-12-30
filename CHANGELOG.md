@@ -2,6 +2,15 @@
 
 All notable changes to this template are documented in this file.
 
+## [Unreleased]
+
+- The examples put `origin` and the `c_*` terms into the group "Origin and
+  history".
+- Groups of terms: `slot_group` of an attribute becomes `sh:group` in the
+  vocabulary, the slot it names (`is_grouping_slot: true`) a
+  `sh:PropertyGroup` with label, description and order. The JSON-LD contexts
+  do not change, nor does the vocabulary of a source without groups.
+
 ## [26.12.12] - 2026-12-13
 
 - Version aligned across all ifdd-de repositories (26.12.12).

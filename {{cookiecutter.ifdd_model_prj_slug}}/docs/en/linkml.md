@@ -54,6 +54,7 @@ The vocabulary is written by `ifdd_model.vocab`:
 | `rdfs:label` (en, de) | `title`, annotation `title_de` |
 | `rdfs:comment` (en, de) | `description`, annotation `description_de` |
 | `sh:order` | `rank` |
+| `sh:group`, `sh:PropertyGroup` | `slot_group` of an attribute; the slot it names has `is_grouping_slot: true`, `title`, `rank` |
 | `rdfs:range` | `range` (not for text and `uriorcurie`) |
 | `qudt:hasQuantityKind` | annotation `quantity_kind` |
 | `qudt:applicableUnit` | annotation `applicable_units` (IRIs, separated by spaces) |
@@ -83,3 +84,24 @@ unit before it compares it with the bounds.
 
 Use `exact_mappings` only for a term that means exactly the same, and
 `close_mappings` for one that is very similar but not the same.
+
+## Groups
+
+`slot_group` puts related terms together. It names a slot of the same source
+with `is_grouping_slot: true`:
+
+```yaml
+slots:
+  provenance:
+    is_grouping_slot: true
+    title: Origin and history
+    rank: 900
+classes:
+  Product:
+    attributes:
+      origin:
+        slot_group: provenance
+```
+
+A group does not change the meaning of the data and is no term of the
+JSON-LD context. ifdd-ui shows its terms in a section that is closed at first.

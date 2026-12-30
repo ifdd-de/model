@@ -26,6 +26,16 @@ types:
     base: str
     typeof: string
     description: An ISO 8601 duration (xsd:duration), e.g. P1Y.
+slots:
+  provenance:
+    is_grouping_slot: true
+    slot_uri: maintenance:provenance
+    title: Origin and history
+    description: Where the values come from and when they were stored or changed.
+    rank: 900
+    annotations:
+      title_de: Herkunft und Verlauf
+      description_de: Woher die Werte stammen und wann sie gespeichert oder geändert wurden.
 classes:
   Maintenance:
     class_uri: maintenance:schema
@@ -63,6 +73,7 @@ classes:
         title: Origin
         description: Source system the values of this context come from.
         rank: 40
+        slot_group: provenance
         annotations:
           title_de: Herkunft
           description_de: Quellsystem, aus dem die Werte dieses Contexts stammen.
@@ -114,6 +125,7 @@ classes:
         title: Created (source)
         description: When the source created the object.
         rank: 906
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Angelegt (Quelle)
@@ -123,6 +135,7 @@ classes:
         title: Modified (source)
         description: When the source last changed the object.
         rank: 907
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Geändert (Quelle)
@@ -132,6 +145,7 @@ classes:
         title: First stored
         description: When the backend first stored the object (set by the backend).
         rank: 908
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Erstmals gespeichert
@@ -141,6 +155,7 @@ classes:
         title: Last confirmed
         description: When the backend last stored or confirmed this version (set by the backend).
         rank: 909
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Zuletzt bestätigt
@@ -151,6 +166,7 @@ classes:
         title: Valid from
         description: Start of the valid time of this version.
         rank: 910
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Gültig ab
@@ -160,6 +176,7 @@ classes:
         title: Valid until
         description: End of the valid time of this version (exclusive).
         rank: 911
+        slot_group: provenance
         range: datetime
         annotations:
           title_de: Gültig bis

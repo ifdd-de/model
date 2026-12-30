@@ -16,6 +16,8 @@ Vocabulary                     LinkML source
                                ``range`` -> ``rdfs:range``,
                                ``minimum_value``/``maximum_value`` ->
                                ``sh:minInclusive``/``sh:maxInclusive``
+``sh:PropertyGroup`` nodes,    slots with ``is_grouping_slot: true``;
+``sh:group``                   ``slot_group`` of an attribute names one
 ``qudt:Unit`` /                permissible values of an enum with
 ``qudt:QuantityKind`` nodes    ``enum_uri``: ``meaning``, ``title``,
                                ``description``, ``unit.symbol``,
@@ -71,6 +73,7 @@ VOCAB_CONTEXT = {
     "range": {"@id": "rdfs:range", "@type": "@id"},
     "definedBy": {"@id": "rdfs:isDefinedBy", "@type": "@id"},
     "order": {"@id": "sh:order", "@type": "xsd:integer"},
+    "group": {"@id": "sh:group", "@type": "@id"},
     "quantityKind": {"@id": "qudt:hasQuantityKind", "@type": "@id"},
     "applicableUnit": {"@id": "qudt:applicableUnit", "@type": "@id", "@container": "@set"},
     "symbol": "qudt:symbol",
@@ -184,6 +187,8 @@ def property_nodes(schema: IfddSchema) -> list[dict]:
         node.update(texts(schema, slot))
         node["definedBy"] = schema.namespace
         node["order"] = int(slot.rank)
+        if slot.slot_group:
+            node["group"] = schema.group_iri(slot.slot_group)
         rng = range_iri(schema, slot)
         if rng:
             node["range"] = rng
@@ -203,6 +208,12 @@ def property_nodes(schema: IfddSchema) -> list[dict]:
         node.update(mappings(schema, slot))
         nodes.append(node)
     return nodes
+
+
+def group_nodes(schema: IfddSchema) -> list[dict]:
+    """Groups of terms, for clients that show related terms together."""
+    return [{"@id": schema.group_iri(group.name), "@type": "sh:PropertyGroup", **texts(schema, group),
+             "definedBy": schema.namespace, "order": int(group.rank)} for group in schema.groups()]
 
 
 def units_by_kind(unit_schemas: list[IfddSchema]) -> dict[str, list[str]]:
@@ -250,6 +261,7 @@ def build(schema: IfddSchema, unit_schemas: list[IfddSchema] | None = None) -> d
     if schema.view.all_enums(imports=False):
         graph.extend(enum_nodes(schema, unit_schemas or []))
     else:
+        graph.extend(group_nodes(schema))
         graph.extend(property_nodes(schema))
     return {"@context": VOCAB_CONTEXT, "@graph": graph}
 
