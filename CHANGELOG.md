@@ -2,8 +2,11 @@
 
 All notable changes to this template are documented in this file.
 
-## [Unreleased]
+## [26.12.13] - 2026-12-31
 
+- Version aligned across all ifdd-de repositories (26.12.13).
+- `tests/reference/README.md` names the release of the template examples
+  (26.12.13: `ifdd-de/type` has the groups too).
 - The examples put `origin` and the `c_*` terms into the group "Origin and
   history".
 - Groups of terms: `slot_group` of an attribute becomes `sh:group` in the
