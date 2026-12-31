@@ -2,6 +2,13 @@
 
 All notable changes to this template are documented in this file.
 
+## [26.12.14] - 2026-12-31
+
+- Version aligned across all ifdd-de repositories (26.12.14).
+- linkml 1.12.2, rust-just 1.60.0, myst-parser 5.2.1.
+- CI: apt no longer reads the Microsoft packages of the runner image, which
+  sometimes answer 403; downloads are tried again.
+
 ## [26.12.13] - 2026-12-31
 
 - Version aligned across all ifdd-de repositories (26.12.13).
